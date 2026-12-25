@@ -172,7 +172,7 @@ function FrontPage() {
         <div className='grid gap-x-10 gap-y-8 lg:grid-cols-12'>
           <div className='lg:col-span-5'>
             <h2 id='places' className='title-1'>
-              Seven neighborhoods, one harbor
+              7 neighborhoods, 1 harbor
             </h2>
             <ul className='mt-8 border-t border-ink'>
               {neighborhoods.map((n) => (
@@ -224,13 +224,13 @@ function FrontPage() {
           </figure>
           <div className='md:col-span-4'>
             <Photo
-              picture={photo('quince-street', 3)}
+              picture={photo('quince-street', 1)}
               sizes='(min-width: 48rem) 30vw, 92vw'
               className='aspect-3/2 w-full'
             />
             <p className='mt-4 text-sm text-soft'>{story.detail}</p>
             <Link to='/selling' className='link mt-3 inline-block text-sm'>
-              Five more, and how I sell
+              5 more, and how I sell
             </Link>
           </div>
         </div>

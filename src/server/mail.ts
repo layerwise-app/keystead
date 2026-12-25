@@ -148,7 +148,7 @@ export const mails = {
     subject: `I have your ${v.about}`,
     lines: [
       `Dear ${v.name},`,
-      'Thank you for writing. I read every message myself and answer within one working day.'
+      'Thank you for writing. I read every message myself and answer within 1 working day.'
     ]
   }),
   agentNotice: (v: {

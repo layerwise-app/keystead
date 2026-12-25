@@ -85,7 +85,7 @@ export const Route = createFileRoute('/homes/')({
           : 'Homes for sale and rent';
     return seo({
       title: `${what} in ${config.city} | ${config.brand.name}`,
-      description: `Every open home on one map of ${config.city}. Filter by price, bedrooms and area, or draw a loop around the streets you like.`,
+      description: `Every open home on 1 map of ${config.city}. Filter by price, bedrooms and area, or draw a loop around the streets you like.`,
       path: '/homes'
     });
   },

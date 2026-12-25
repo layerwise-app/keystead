@@ -77,7 +77,7 @@ function ContactPage() {
           <InquiryForm
             kind='contact'
             submit='Send message'
-            done='I answer within one working day, usually sooner.'
+            done='I answer within 1 working day, usually sooner.'
           />
         </section>
       </div>

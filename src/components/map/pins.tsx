@@ -1,27 +1,56 @@
 import { Link } from '@tanstack/react-router';
 import { useMemo, useRef } from 'react';
+import { QUARTERS } from '~/data/map';
 import { formatPin, STATUS_LABEL } from '~/lib/format';
 import type { Pin } from '~/server/homes';
 import { cn } from '~/lib/utils';
-import { at } from './town-map';
+import { at, nameSize } from './town-map';
 
-/** Price labels where there is room for them, dots where there isn't. */
-function arrange(pins: Pin[], scale: number, first: string | null) {
-  const placed: { x: number; y: number }[] = [];
-  const labelled = new Set<string>();
-  const order = [...pins].sort(
-    (a, b) => Number(b.id === first) - Number(a.id === first) || a.y - b.y
-  );
-  for (const pin of order) {
-    const p = { x: pin.x * scale, y: pin.y * scale };
-    if (
-      placed.every((q) => Math.abs(q.x - p.x) > 64 || Math.abs(q.y - p.y) > 30)
-    ) {
-      placed.push(p);
-      labelled.add(pin.id);
-    }
+type Rect = { x0: number; y0: number; x1: number; y1: number };
+type Place = { below: boolean; label: boolean };
+
+const LABEL_HEIGHT = 30;
+const hits = (a: Rect, b: Rect) =>
+  a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+
+/** The room a neighborhood's name takes on screen. */
+const nameBoxes = (scale: number): Rect[] =>
+  QUARTERS.map(({ name, label }) => {
+    const size = nameSize(scale) * 16;
+    const w = name.length * size * 0.29 + 4;
+    const h = size / 2 + 3;
+    const [x, y] = [label.x * scale, label.y * scale];
+    return { x0: x - w, y0: y - h, x1: x + w, y1: y + h };
+  });
+
+/**
+ * Price labels above their point, or below it where that would cover a
+ * neighborhood's name or another price. Dots where neither side has room.
+ */
+function arrange(pins: Pin[], scale: number) {
+  const names = nameBoxes(scale);
+  const taken = [...names];
+  const places = new Map<string, Place>();
+  for (const pin of [...pins].sort((a, b) => a.y - b.y)) {
+    const [x, y] = [pin.x * scale, pin.y * scale];
+    const w = formatPin(pin.price).length * 3.8 + 9;
+    const box = (below: boolean): Rect => ({
+      x0: x - w,
+      x1: x + w,
+      y0: below ? y - 4 : y - LABEL_HEIGHT,
+      y1: below ? y + LABEL_HEIGHT : y + 4
+    });
+    const side = [false, true].find((below) =>
+      taken.every((other) => !hits(box(below), other))
+    );
+    if (side !== undefined) taken.push(box(side));
+    places.set(pin.id, {
+      label: side !== undefined,
+      // Where a dot's label opens when its home is pointed at.
+      below: side ?? names.some((name) => hits(box(false), name))
+    });
   }
-  return labelled;
+  return places;
 }
 
 export function Pins({
@@ -43,14 +72,16 @@ export function Pins({
   /** The first tap shows a pin's home, the second opens it. */
   peek?: boolean;
 }) {
-  const labelled = useMemo(
-    () => arrange(pins, Math.round(scale * 20) / 20, null),
+  const places = useMemo(
+    () => arrange(pins, Math.round(scale * 20) / 20),
     [pins, scale]
   );
   const shown = useRef(new Set<string>());
   return pins.map((pin) => {
     const on = active === pin.id;
-    const label = labelled.has(pin.id) || on;
+    const place = places.get(pin.id);
+    const label = place?.label || on;
+    const below = place?.below;
     return (
       <span
         key={pin.id}
@@ -88,7 +119,8 @@ export function Pins({
           onBlur={() => peek || onActive(null)}
           aria-label={`${pin.title}, ${formatPin(pin.price)}, ${STATUS_LABEL[pin.status]}${pin.approximate ? ', position approximate' : ''}`}
           className={cn(
-            'group absolute bottom-0 left-0 flex -translate-x-1/2 flex-col items-center focus-visible:outline-offset-4',
+            'group absolute left-0 flex -translate-x-1/2 items-center focus-visible:outline-offset-4',
+            label && below ? 'top-0 flex-col-reverse' : 'bottom-0 flex-col',
             !label && 'translate-y-1/2 p-2'
           )}
         >
@@ -115,7 +147,8 @@ export function Pins({
               />
               <span
                 className={cn(
-                  'absolute bottom-0 size-1.5 translate-y-1/2 rounded-full',
+                  'absolute size-1.5 rounded-full',
+                  below ? 'top-0 -translate-y-1/2' : 'bottom-0 translate-y-1/2',
                   on ? 'bg-brick' : 'bg-ink'
                 )}
               />

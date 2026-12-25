@@ -181,14 +181,14 @@ export function findGaps(home: HomeInput): Gap[] {
   if (home.bedrooms === null) must('facts', 'Add the number of bedrooms.');
   if (!home.area) must('facts', 'Add the floor area.');
   if (home.description.length < 40) must('text', 'Write a description.');
-  if (!home.pictures.length) must('pictures', 'Add at least one picture.');
+  if (!home.pictures.length) must('pictures', 'Add at least 1 picture.');
 
-  if (!home.summary) should('text', 'A one-line summary shows on cards.');
+  if (!home.summary) should('text', 'A 1-line summary shows on cards.');
   if (!home.energy) should('facts', 'No energy rating yet.');
   if (!home.number) should('address', 'No house number.');
   if (home.bathrooms === null) should('facts', 'No number of bathrooms.');
   if (home.pictures.length && home.pictures.length < 6)
-    should('pictures', 'Fewer than six pictures.');
+    should('pictures', 'Fewer than 6 pictures.');
   const silent = home.pictures.filter((p) => !p.alt).length;
   if (silent)
     should(

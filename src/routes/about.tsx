@@ -26,7 +26,7 @@ function AboutPage() {
           <h1 className='display'>I was a surveyor first</h1>
           <div className='prose-ks lede mt-8'>
             <p>
-              I spent nine years measuring other people’s buildings for the
+              I spent 9 years measuring other people’s buildings for the
               Port Authority. You learn that a tape measure settles most
               arguments, and that nobody minds bad news if it comes early and
               with a number on it.
@@ -35,15 +35,15 @@ function AboutPage() {
           <div className='prose-ks mt-8'>
             <p>
               In {agent.since} I opened {brand.name} on Chandlers Stair, in what
-              used to be the ticket office for the ferry. It’s still one room,
-              one desk and me. I take on as many homes as I can show properly,
-              which turns out to be about fifteen a year.
+              used to be the ticket office for the ferry. It’s still 1 room,
+              1 desk and me. I take on as many homes as I can show properly,
+              which turns out to be about 15 a year.
             </p>
             <p>
               I measure each one with a laser and draw it by hand at 1 to 50.
               Then I live with the drawing for a day before I write anything. It
               shows me what the photos won’t: the bedroom that gets sun at
-              breakfast, the corridor that eats six square meters, the wall you
+              breakfast, the corridor that eats 6 square meters, the wall you
               could take out.
             </p>
             <p>
@@ -68,7 +68,7 @@ function AboutPage() {
             className='aspect-4/5 w-full'
           />
           <figcaption className='mt-3 text-sm text-soft'>
-            On the ninth floor of the Exchange Tower, checking the view I was
+            On the 9th floor of the Exchange Tower, checking the view I was
             about to promise someone.
           </figcaption>
         </figure>
@@ -90,7 +90,7 @@ function AboutPage() {
               ['License', agent.license],
               ['Office', `${agent.office.street}, ${agent.office.postcode}`],
               ['Hours', agent.officeHours],
-              ['Homes a year', 'Twelve to fifteen']
+              ['Homes a year', '12 to 15']
             ] as const
           ).map(([label, value]) => (
             <div key={label}>

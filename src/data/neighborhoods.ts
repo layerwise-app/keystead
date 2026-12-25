@@ -11,14 +11,14 @@ export const neighborhoods: Neighborhood[] = [
     summary:
       'Painted houses on a steep headland, with the lighthouse at the top and the old slip at the bottom.',
     body: [
-      'Lantern Hill was the pilots’ quarter. They needed to see the harbor mouth, so the houses stand one above the other and most have at least one window on the water. The colors are older than the tourism: each family painted its boat and its wall from the same tin.',
-      'You park at the foot of Orchard Rise and walk. Signal Steps has 94 of them, and removal firms charge for every one. In return there is no through traffic, and by nine in the evening you can hear the bell buoy.',
-      'Lamp Square has a grocer, a pharmacy and two cafés, one of which stays open in winter. The primary school is small and full; put a name down early.'
+      'Lantern Hill was the pilots’ quarter. They needed to see the harbor mouth, so the houses stand one above the other and most have at least 1 window on the water. The colors are older than the tourism: each family painted its boat and its wall from the same tin.',
+      'You park at the foot of Orchard Rise and walk. Signal Steps has 94 of them, and removal firms charge for every one. In return there is no through traffic, and by 9 in the evening you can hear the bell buoy.',
+      'Lamp Square has a grocer, a pharmacy and 2 cafés, 1 of which stays open in winter. The primary school is small and full; put a name down early.'
     ],
     facts: [
       { label: 'On foot to the harbor', value: '9 minutes down, 14 back' },
       { label: 'Parking', value: 'Residents’ permits, €96 a year' },
-      { label: 'Typical flat', value: '55 to 95 m², two or three floors up' },
+      { label: 'Typical flat', value: '55 to 95 m², 2 or 3 floors up' },
       { label: 'Built', value: 'Mostly 1780 to 1890' }
     ],
     goodFor: 'People who want the sea in the window and don’t own much furniture.',
@@ -35,8 +35,8 @@ export const neighborhoods: Neighborhood[] = [
       'The working old town behind the fish market: narrow lanes, ground-floor shops, homes above.',
     body: [
       'Rope was made here in the open, along lanes as long as a ship’s cable. That is why Chandlers Stair runs dead straight for 300 meters and why the buildings on it are so shallow. Rooms are small and well proportioned, with light from the front and the back.',
-      'It is the most useful quarter to live in without a car. The market opens at six, the ferry leaves from the end of the street, and the bus for the station stops at the quay.',
-      'It is also the noisiest before breakfast. Ice deliveries start at five on market days, which are Tuesday, Thursday and Saturday. Ask me which side a bedroom is on before you fall for the front room.'
+      'It is the most useful quarter to live in without a car. The market opens at 6, the ferry leaves from the end of the street, and the bus for the station stops at the quay.',
+      'It is also the noisiest before breakfast. Ice deliveries start at 5 on market days, which are Tuesday, Thursday and Saturday. Ask me which side a bedroom is on before you fall for the front room.'
     ],
     facts: [
       { label: 'On foot to the station', value: '22 minutes, or 6 by bus' },
@@ -56,8 +56,8 @@ export const neighborhoods: Neighborhood[] = [
     summary:
       'Brick mills and dye houses along the Verr, turned into lofts, workshops and a lower basin full of narrowboats.',
     body: [
-      'The Verr drove eleven mills here. Nine are standing. The conversions done before 2005 kept the big windows and the iron columns but often skipped the insulation, so compare energy ratings carefully: the same building can hold a C and an F.',
-      'The Millrace is the address people know. Dye House Lane, one street back, gets more sun and costs less. Weir Meadow is the garden nobody here has, eight hectares with a swimming place below the footbridge.',
+      'The Verr drove 11 mills here. 9 are standing. The conversions done before 2005 kept the big windows and the iron columns but often skipped the insulation, so compare energy ratings carefully: the same building can hold a C and an F.',
+      'The Millrace is the address people know. Dye House Lane, 1 street back, gets more sun and costs less. Weir Meadow is the garden nobody here has, 8 hectares with a swimming place below the footbridge.',
       'The river last came over the quay in 2014. Ground floors on the water side carry a flood note on the deeds, and I’ll show it to you before you ask.'
     ],
     facts: [
@@ -76,16 +76,16 @@ export const neighborhoods: Neighborhood[] = [
     name: 'Sandmartin Bay',
     hasGuide: true,
     summary:
-      'Low houses behind two kilometers of beach, moorings at the west end and the birds’ cliff at the east.',
+      'Low houses behind 2 kilometers of beach, moorings at the west end and the birds’ cliff at the east.',
     body: [
       'The bay was fields until the tram came in 1921. The tram has gone and the plots it left are generous: most houses here have a drive, a bit of lawn and a line of salt-burnt hedge.',
-      'It has two characters. From June to September the Strand is busy until eleven at night. From October it belongs to dog walkers and the forty or so people who swim all year. See a home in both if you can.',
-      'Salt is the running cost nobody lists. Budget for repainting the sea side every four years and ask when the windows were last replaced.'
+      'It has 2 characters. From June to September the Strand is busy until 11 at night. From October it belongs to dog walkers and the 40 or so people who swim all year. See a home in both if you can.',
+      'Salt is the running cost nobody lists. Budget for repainting the sea side every 4 years and ask when the windows were last replaced.'
     ],
     facts: [
       { label: 'Beach', value: '2.1 km, sand, lifeguards June to August' },
       { label: 'Bus to the harbor', value: 'Every 12 minutes' },
-      { label: 'Typical home', value: 'Two or three bedrooms, one or two floors' },
+      { label: 'Typical home', value: '2 or 3 bedrooms, 1 or 2 floors' },
       { label: 'Built', value: '1921 to 1978' }
     ],
     goodFor: 'Families, swimmers, and people who need to park outside.',
@@ -120,7 +120,7 @@ export const neighborhoods: Neighborhood[] = [
     name: 'Tollgate',
     hasGuide: false,
     summary:
-      'Squares and first-floor apartments around the old toll house, with the office towers behind.',
+      'Squares and 1st-floor apartments around the old toll house, with the office towers behind.',
     body: [],
     facts: [],
     goodFor: '',

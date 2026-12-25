@@ -39,7 +39,7 @@ function SignInPage() {
         <div className='max-w-md'>
           <h1 className='title-1'>Agent sign-in</h1>
           <p className='mt-4 text-soft'>
-            Enter your work email and I’ll send a six-digit code. Visitors don’t
+            Enter your work email and I’ll send a 6-digit code. Visitors don’t
             need an account.
           </p>
           <form

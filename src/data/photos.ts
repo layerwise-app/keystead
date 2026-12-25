@@ -1,5 +1,5 @@
 import type { Picture } from '~/lib/types';
-import { PHOTO_TEXT } from './photo-text';
+import { COVERS, PHOTO_TEXT } from './photo-text';
 
 export const PHOTO_WIDTHS = [480, 960, 1600];
 
@@ -18,5 +18,9 @@ export function photo(set: string, n: number): Picture {
   };
 }
 
-export const photoSet = (set: string) =>
-  (PHOTO_TEXT[set] ?? []).map((_, i) => photo(set, i + 1));
+/** A home's photos with its cover first and the rest in order. */
+export function photoSet(set: string): Picture[] {
+  const all = (PHOTO_TEXT[set] ?? []).map((_, i) => photo(set, i + 1));
+  const cover = all[(COVERS[set] ?? 1) - 1];
+  return cover ? [cover, ...all.filter((p) => p !== cover)] : all;
+}

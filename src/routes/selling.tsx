@@ -26,7 +26,7 @@ export const Route = createFileRoute('/selling')({
     seo({
       title: `Sell or let your home in ${config.city} | ${config.brand.name}`,
       description:
-        'Ask for a valuation. I visit, measure and give you a price with the sales it’s based on, in writing, within three days.',
+        'Ask for a valuation. I visit, measure and give you a price with the sales it’s based on, in writing, within 3 days.',
       path: '/selling'
     }),
   component: SellingPage
@@ -39,7 +39,7 @@ const STEPS = [
   ],
   [
     'You get a price, with reasons',
-    'Within three days, in writing: the sales I compared yours with, what I added and what I took off. If I think you should wait, I say so.'
+    'Within 3 days, in writing: the sales I compared yours with, what I added and what I took off. If I think you should wait, I say so.'
   ],
   [
     'I publish the faults with the charms',
@@ -60,8 +60,8 @@ function SellingPage() {
         <div className='lg:col-span-7'>
           <h1 className='display'>A fair price, and the reasons for it</h1>
           <p className='lede mt-6 max-w-xl text-soft'>
-            I take on twelve to fifteen homes a year, so yours isn’t one of
-            sixty. I charge 2.4% of the sale price, or one month’s rent, and
+            I take on 12 to 15 homes a year, so yours isn’t 1 of
+            60. I charge 2.4% of the sale price, or 1 month’s rent, and
             only when it’s done.
           </p>
           <Photo
@@ -87,7 +87,7 @@ function SellingPage() {
             submit='Ask for a valuation'
             messageLabel='Anything I should know'
             messageOptional
-            done='I’ll call within one working day to arrange a visit.'
+            done='I’ll call within 1 working day to arrange a visit.'
           >
             {(errors) => (
               <>
@@ -120,7 +120,7 @@ function SellingPage() {
                     </label>
                     <Select id={`${id}when`} name='when'>
                       <option>Just curious</option>
-                      <option>Within three months</option>
+                      <option>Within 3 months</option>
                       <option>This year</option>
                     </Select>
                   </div>
@@ -164,7 +164,7 @@ function SellingPage() {
 
       <section aria-labelledby='stories' className='sheet mt-24 md:mt-36'>
         <h2 id='stories' className='title-1'>
-          Six clients, in their own words
+          6 clients, in their own words
         </h2>
         <div className='mt-10 gap-x-10 md:columns-2 lg:columns-3'>
           {stories.map((story) => (

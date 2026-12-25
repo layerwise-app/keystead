@@ -209,7 +209,7 @@ export function HomeView({
               params={{ slug: home.slug }}
               className='link self-center'
             >
-              One-page sheet to print
+              1-page sheet to print
             </Link>
           </div>
         )}
@@ -251,7 +251,10 @@ export function HomeView({
         </Section>
       ) : null}
 
-      <Section id='costs' title='What it costs to live here'>
+      <Section
+        id='costs'
+        title={closed ? 'What it cost to live here' : 'What it costs to live here'}
+      >
         <div className='grid gap-12 lg:grid-cols-12 lg:gap-10'>
           <div className='lg:col-span-5'>
             <h3 className='title-3 mb-4'>Running costs</h3>
@@ -275,15 +278,24 @@ export function HomeView({
                 </div>
               </dl>
             ) : (
-              <p className='text-soft'>Ask me for the latest bills.</p>
+              <p className='text-soft'>{closed ? 'No bills on record.' : 'Ask me for the latest bills.'}</p>
             )}
           </div>
-          <div className='lg:col-span-6 lg:col-start-7'>
-            <h3 className='title-3 mb-4'>
-              {home.deal === 'rent' ? 'Rent and costs' : 'If you borrow'}
-            </h3>
-            <Calculator home={home} />
-          </div>
+          {closed ? (
+            <p className='max-w-md text-soft lg:col-span-5 lg:col-start-7'>
+              A record of the running costs when this home was{' '}
+              {home.status === 'sold' ? 'sold' : 'let'}
+              {home.closedAt ? ` in ${formatMonth(home.closedAt)}` : ''}. They
+              are not kept up to date.
+            </p>
+          ) : (
+            <div className='lg:col-span-6 lg:col-start-7'>
+              <h3 className='title-3 mb-4'>
+                {home.deal === 'rent' ? 'Rent and costs' : 'If you borrow'}
+              </h3>
+              <Calculator home={home} />
+            </div>
+          )}
         </div>
       </Section>
 

@@ -60,9 +60,9 @@ export const demoPeople: DemoPerson[] = [
       on: 1,
       time: '11:00',
       status: 'confirmed',
-      reply: 'There is one step at the door. I’ll bring a ramp.'
+      reply: 'There is 1 step at the door. I’ll bring a ramp.'
     },
-    notes: [[1, 'Selling a third-floor flat, needs everything on one level.']]
+    notes: [[1, 'Selling a 3rd-floor flat, needs everything on 1 level.']]
   },
   {
     name: 'Dov Marchetti',

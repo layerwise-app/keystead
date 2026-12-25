@@ -50,8 +50,9 @@ published site that has already been visited keeps what is in its database; edit
 it in the dashboard.
 
 To change a home's photos, replace the three sizes (`-480`, `-960` and `-1600`,
-3:2, WebP) in `public/photos/` and update their text. The first photo is the
-cover.
+3:2, WebP) in `public/photos/` and update their text in
+`src/data/photo-text.ts`. `COVERS` in the same file picks the photo each home
+opens with; without an entry it is photo 1.
 
 Each sample home has a share image in `public/share/` with its photo and price.
 When a home's title, price, status or first photo changes, link previews show

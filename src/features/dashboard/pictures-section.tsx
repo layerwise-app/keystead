@@ -46,7 +46,7 @@ export function PicturesSection({
       toast(
         room > 0
           ? `Only ${room} more fit: a home can have ${picturesPerHome}.`
-          : `A home can have ${picturesPerHome} pictures. Remove one first.`
+          : `A home can have ${picturesPerHome} pictures. Remove 1 first.`
       );
     const batch = files.slice(0, Math.max(0, room));
     if (!batch.length) return;

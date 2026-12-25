@@ -130,7 +130,7 @@ function ComparePage() {
           <h1 className='title-1'>Compare up to {config.limits.compare} homes</h1>
           <EmptyPlot className='mt-8 max-w-xs' />
           <p className='mt-6 max-w-md text-soft'>
-            Press Compare on two or three homes and they line up here, with the
+            Press Compare on 2 or 3 homes and they line up here, with the
             differences marked.
           </p>
           <Button asChild className='mt-6'>
@@ -201,7 +201,7 @@ function ComparePage() {
               <span className='border-b-2 border-brick text-ink'>
                 underlined
               </span>{' '}
-              where one home does better. What they share is gray.
+              where 1 home does better. What they share is gray.
             </p>
           </div>
           <button type='button' className='link text-sm' onClick={share}>

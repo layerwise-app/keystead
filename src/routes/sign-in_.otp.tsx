@@ -58,7 +58,7 @@ function CodePage() {
           <h1 className='title-1'>Enter your code</h1>
           <p className='mt-4 text-soft'>
             If <span className='text-ink'>{email}</span> belongs to the agent, a
-            six-digit code is on its way. It works for five minutes.
+            6-digit code is on its way. It works for 5 minutes.
           </p>
           <form
             className='mt-8 grid gap-5'
@@ -71,7 +71,7 @@ function CodePage() {
               // The only thing to do here, and the page says so first.
               // oxlint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
-              aria-label='Six-digit code'
+              aria-label='6-digit code'
               autoComplete='one-time-code'
               maxLength={6}
               value={otp}

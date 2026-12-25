@@ -65,7 +65,7 @@ function GuideForm({ place }: { place: Neighborhood }) {
       <fieldset disabled={demo} className='grid min-w-0 gap-4'>
         <Text label='Name' value={value.name} max={60} onChange={(name) => set({ name })} />
         <Text
-          label='In one line'
+          label='In 1 line'
           value={value.summary}
           max={240}
           rows={2}

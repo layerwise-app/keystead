@@ -379,14 +379,14 @@ export function Editor({ data }: { data: EditorData }) {
                   checked={home.featured}
                   onChange={(e) => set('featured')(e.target.checked)}
                 />
-                Feature it on the front page (the three newest are shown)
+                Feature it on the front page (the 3 newest are shown)
               </label>
             </div>
           </Section>
 
           <Section id='text'>
             <Text
-              label='In one line, for cards and search results'
+              label='In 1 line, for cards and search results'
               value={home.summary}
               rows={2}
               max={240}

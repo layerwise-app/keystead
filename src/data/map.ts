@@ -93,21 +93,21 @@ export const QUARTERS: Quarter[] = [
   {
     id: 'lantern-hill',
     name: 'Lantern Hill',
-    label: { x: 226, y: 292 },
+    label: { x: 212, y: 345 },
     points: pts('126,258 188,212 262,232 300,300 292,388 250,384 200,372 146,366 112,330'),
     grid: { angle: 24, w: 14, h: 9, gap: 3.4, keep: 0.95 }
   },
   {
     id: 'ropewalk',
     name: 'Ropewalk',
-    label: { x: 354, y: 330 },
+    label: { x: 366, y: 395 },
     points: pts('262,232 352,228 420,298 432,392 366,402 334,452 292,388 300,300'),
     grid: { angle: -12, w: 13, h: 8.4, gap: 3.2, keep: 0.98 }
   },
   {
     id: 'weir-end',
     name: 'Weir End',
-    label: { x: 470, y: 206 },
+    label: { x: 556, y: 162 },
     points: pts('352,228 398,148 520,118 618,146 604,224 526,280 470,344 434,394 420,298'),
     grid: { angle: -38, w: 17, h: 10, gap: 4, keep: 0.96 }
   },
@@ -121,7 +121,7 @@ export const QUARTERS: Quarter[] = [
   {
     id: 'sandmartin-bay',
     name: 'Sandmartin Bay',
-    label: { x: 598, y: 530 },
+    label: { x: 606, y: 568 },
     points: pts('410,494 460,438 560,476 680,468 790,500 850,638 760,616 634,582 520,588 444,560'),
     grid: { angle: 10, w: 15, h: 9, gap: 4.6, keep: 0.92 }
   },
@@ -135,7 +135,7 @@ export const QUARTERS: Quarter[] = [
   {
     id: 'upper-fallow',
     name: 'Upper Fallow',
-    label: { x: 836, y: 316 },
+    label: { x: 862, y: 366 },
     points: pts('660,108 742,20 992,6 992,560 868,560 790,500 740,380 720,238 634,226 646,150'),
     grid: { angle: -7, w: 25, h: 16, gap: 7, keep: 0.72 }
   }

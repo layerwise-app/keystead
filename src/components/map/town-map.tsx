@@ -31,6 +31,9 @@ const clamp = (n: number, min: number, max: number) =>
 /** Position of anything placed on the map, for the `town-map-at` class. */
 export const at = (p: Point) => ({ '--x': p.x, '--y': p.y }) as CSSProperties;
 
+/** Neighborhood names are smaller when the whole town is on a phone. */
+export const nameSize = (scale: number) => (scale < 0.5 ? 0.7 : 0.95);
+
 export type TownMapProps = {
   /** What to show first, and again whenever it changes. */
   box?: Box;
@@ -330,7 +333,7 @@ export function TownMap({
     ? `M${shape.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}`
     : '';
   const near = scale !== null && scale > 1.35;
-  const small = scale !== null && scale < 0.5;
+  const small = scale !== null && nameSize(scale) < 0.8;
   const names = useMemo(
     () => (
       <>

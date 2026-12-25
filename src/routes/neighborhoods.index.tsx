@@ -34,8 +34,8 @@ function PlacesPage() {
           should think twice.
         </p>
       </div>
-      <div className='mt-10 lg:mt-14 lg:grid lg:grid-cols-12 lg:gap-x-10 lg:px-[clamp(1.25rem,4vw,3.5rem)]'>
-        <div className='max-lg:sheet lg:col-span-6'>
+      <div className='mt-10 lg:mt-14 lg:grid lg:grid-cols-12 lg:gap-x-10 lg:px-[clamp(1.25rem,4vw,3.5rem)] lg:mx-auto lg:max-w-[92rem]'>
+        <div className='max-lg:px-[clamp(1.25rem,4vw,3.5rem)] lg:col-span-6'>
           <TownMap
             still
             label={`Map of ${config.city} with its neighborhoods`}
@@ -45,7 +45,7 @@ function PlacesPage() {
           />
         </div>
         <ol
-          className='max-lg:sheet mt-10 lg:col-span-6 lg:mt-0'
+          className='mt-10 lg:col-span-6 lg:mt-0'
           onPointerLeave={() => setActive(null)}
         >
           {guides.map((place, i) => (
@@ -63,20 +63,20 @@ function PlacesPage() {
                 {place.pictures[0] ? (
                   <Photo
                     picture={place.pictures[0]}
-                    sizes='(min-width: 62rem) 46vw, 92vw'
+                    sizes='(min-width: 62rem) 46vw, 100vw'
                     priority={i === 0}
                     className='aspect-2/1 w-full'
                   />
                 ) : null}
-                <h2 className='title-1 mt-4 transition-colors group-hover:text-brick'>
+                <h2 className='title-1 mt-4 transition-colors group-hover:text-brick max-lg:px-[clamp(1.25rem,4vw,3.5rem)]'>
                   {place.name}
                 </h2>
               </Link>
-              <p className='mt-2 max-w-xl text-soft'>{place.summary}</p>
+              <p className='mt-2 max-w-xl text-soft max-lg:px-[clamp(1.25rem,4vw,3.5rem)]'>{place.summary}</p>
             </li>
           ))}
           {rest.length ? (
-            <li className='mt-12 border-t border-ink pt-6'>
+            <li className='mt-12 border-t border-ink pt-6 max-lg:px-[clamp(1.25rem,4vw,3.5rem)]'>
               {rest.map((place) => (
                 <div
                   key={place.id}

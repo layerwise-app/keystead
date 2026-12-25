@@ -110,7 +110,7 @@ export function ViewingRequest({
         {mode === 'time'
           ? `I show every home myself. ${config.limits.slotMinutes} minutes, no crowd.`
           : days.length
-            ? 'I answer within one working day.'
+            ? 'I answer within 1 working day.'
             : 'There are no open times at the moment. Leave a message and I’ll find one.'}
       </p>
       {mode === 'message' ? (
@@ -119,7 +119,7 @@ export function ViewingRequest({
             kind='message'
             slug={home.slug}
             submit='Send message'
-            done='I answer within one working day.'
+            done='I answer within 1 working day.'
           />
         </div>
       ) : (

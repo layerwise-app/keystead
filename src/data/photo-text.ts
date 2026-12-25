@@ -1,3 +1,12 @@
+/** Number of the photo each home opens with. Homes not listed use photo 1. */
+export const COVERS: Record<string, number> = {
+  'assembly-first-floor': 3,
+  'beacon-track': 6,
+  'belvedere-villa': 2,
+  'lampwick-street': 6,
+  'pebble-road': 6
+};
+
 /** Alt text and caption for every photo in `public/photos`, in order. */
 export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
   {
@@ -24,7 +33,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
     ],
     [
       "Corner shop with grey shutters on a paved lane, plaster worn to the stone",
-      "Oven Lane, after the bakery shuts at two"
+      "Oven Lane, after the bakery shuts at 2"
     ]
   ],
   "drovers-cottage": [
@@ -37,7 +46,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
       "Kitchen"
     ],
     [
-      "Dining table between two windows with floor-length linen curtains",
+      "Dining table between 2 windows with floor-length linen curtains",
       "Table by the windows"
     ],
     [
@@ -45,7 +54,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
       "Stove corner"
     ],
     [
-      "Window framed by two stripped tree trunks, with a ladder used as a towel rail",
+      "Window framed by 2 stripped tree trunks, with a ladder used as a towel rail",
       "Trunk posts"
     ],
     [
@@ -59,7 +68,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
       "Study end"
     ],
     [
-      "Teal armchair in a corner between two tall windows with stone sills",
+      "Teal armchair in a corner between 2 tall windows with stone sills",
       "Corner windows"
     ],
     [
@@ -175,7 +184,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
       "Evening room"
     ],
     [
-      "Bedroom with two beds and duck prints on the wall",
+      "Bedroom with 2 beds and duck prints on the wall",
       "South bedroom"
     ],
     [
@@ -219,7 +228,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
       "Garden front"
     ],
     [
-      "Long reception room with three tall windows, gold curtains and tiled floor",
+      "Long reception room with 3 tall windows, gold curtains and tiled floor",
       "Great room"
     ],
     [
@@ -245,7 +254,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
       "From the drive"
     ],
     [
-      "Front door standing open between two narrow windows, sun on the tiles",
+      "Front door standing open between 2 narrow windows, sun on the tiles",
       "Front door"
     ],
     [
@@ -253,7 +262,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
       "Kitchen"
     ],
     [
-      "Empty corner room with windows on two sides",
+      "Empty corner room with windows on 2 sides",
       "Living room corner"
     ],
     [
@@ -271,7 +280,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
       "Bed alcove"
     ],
     [
-      "Two tall windows behind voile and grey curtains",
+      "2 tall windows behind voile and grey curtains",
       "North windows"
     ],
     [
@@ -357,7 +366,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
       "Sofa corner"
     ],
     [
-      "Two brown leather chairs at a small table with a green cloth",
+      "2 brown leather chairs at a small table with a green cloth",
       "Card table"
     ],
     [
@@ -371,7 +380,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
   ],
   "signal-steps": [
     [
-      "Bright blue corner room with three tall windows and green velvet curtains",
+      "Bright blue corner room with 3 tall windows and green velvet curtains",
       "Corner room"
     ],
     [
@@ -405,7 +414,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
       "Living room"
     ],
     [
-      "Marbled plaster wall with five small colored glass tiles",
+      "Marbled plaster wall with 5 small colored glass tiles",
       "Glass tiles"
     ],
     [
@@ -465,7 +474,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
       "Living room"
     ],
     [
-      "Open living and dining room with a concrete ceiling and glass on two sides",
+      "Open living and dining room with a concrete ceiling and glass on 2 sides",
       "Living and dining"
     ],
     [
@@ -502,7 +511,7 @@ export const PHOTO_TEXT: Record<string, [alt: string, caption: string][]> =
     ],
     [
       "Low sun down a narrow stone street",
-      "Looking west at five o’clock"
+      "Looking west at 5 o’clock"
     ]
   ],
   "guide-weir-end": [

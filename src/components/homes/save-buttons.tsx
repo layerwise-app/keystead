@@ -67,7 +67,7 @@ export function CompareButton({
         const now = [...compare, slug];
         toast(
           now.length === 1
-            ? 'Added. Pick one or two more to compare.'
+            ? 'Added. Pick 1 or 2 more to compare.'
             : `${now.length} homes to compare.`,
           now.length > 1
             ? {

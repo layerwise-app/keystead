@@ -13,25 +13,25 @@ export const SHARE_IMAGES: Record<string, string> = {
   'millrace-apartment':
     'Sunny mill room on the Millrace|1280|rent|for_rent|millrace-apartment-1',
   'assembly-first-floor':
-    'First floor on Assembly Street|590000|sale|for_sale|assembly-first-floor-1',
+    'First floor on Assembly Street|590000|sale|for_sale|assembly-first-floor-3',
   'exchange-place':
     'Panelled apartment on Exchange Place|512000|sale|sold|exchange-place-1',
   'fallow-farmhouse':
     'Fallow Farmhouse|865000|sale|for_sale|fallow-farmhouse-1',
   'pebble-road':
-    'Balcony flat above the bay|1150|rent|for_rent|pebble-road-1',
+    'Balcony flat above the bay|1150|rent|for_rent|pebble-road-6',
   'belvedere-villa':
-    'Ground floor of the Villa Belvedere|1180000|sale|under_offer|belvedere-villa-1',
+    'Ground floor of the Villa Belvedere|1180000|sale|under_offer|belvedere-villa-2',
   'tern-close':
     'Two-bedroom house on Tern Close|236000|sale|for_sale|tern-close-1',
   'customs-walk':
     'Serviced studio on Customs Walk|890|rent|let|customs-walk-1',
   'beacon-track':
-    'Hill house on Beacon Track|698000|sale|for_sale|beacon-track-1',
+    'Hill house on Beacon Track|698000|sale|for_sale|beacon-track-6',
   'quince-street':
     'The yellow door on Quince Street|472000|sale|sold|quince-street-1',
   'lampwick-street':
-    'Terrazzo apartment on Lampwick Street|1650|rent|for_rent|lampwick-street-1',
+    'Terrazzo apartment on Lampwick Street|1650|rent|for_rent|lampwick-street-6',
   'signal-steps':
     'Blue rooms on Signal Steps|388000|sale|sold|signal-steps-1',
   'netmakers-court':

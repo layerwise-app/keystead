@@ -12,6 +12,7 @@ import {
   formatMoney,
   formatPrice,
   formatRoom,
+  isClosed,
   STATUS_LABEL,
   TYPE_LABEL
 } from '~/lib/format';
@@ -28,7 +29,7 @@ export const Route = createFileRoute('/homes/$slug_/sheet')({
   },
   head: ({ loaderData }) =>
     seo({
-      title: `${loaderData?.home.title ?? 'Home'}, one page`,
+      title: `${loaderData?.home.title ?? 'Home'}, 1 page`,
       noindex: true
     }),
   component: SheetPage
@@ -104,7 +105,7 @@ function SheetPage() {
             formatArea(home.area),
             home.yearBuilt ? `built ${home.yearBuilt}` : '',
             home.energy ? `energy ${home.energy}` : '',
-            `${formatMoney(Math.round(monthly(home.costs)))} a month to run`
+            `${formatMoney(Math.round(monthly(home.costs)))} a month to run${isClosed(home.status) ? ` when ${home.status}` : ''}`
           ]
             .filter(Boolean)
             .join(', ')}

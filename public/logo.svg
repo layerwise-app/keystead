@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Keystead</title>
+  <rect width="64" height="64" fill="#13201f"/>
+  <path d="M12 8h10v48H12z" fill="#f6f7f4"/>
+  <path d="M22 33 46.76 5.5a37 37 0 0 1 10.01 14.85z" fill="#c4553a"/>
+  <path d="M22 33h12.5L54 56H40.5z" fill="#f6f7f4"/>
+</svg>

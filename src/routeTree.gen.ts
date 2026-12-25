@@ -8,233 +8,773 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root';
-import { Route as IndexRouteImport } from './routes/index';
-import { Route as DashboardRouteImport } from './routes/dashboard';
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password';
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt';
-import { Route as SignInRouteImport } from './routes/sign-in';
-import { Route as SignUpRouteImport } from './routes/sign-up';
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml';
-import { Route as SignInOtpRouteImport } from './routes/sign-in_.otp';
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$';
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SavedRouteImport } from './routes/saved'
+import { Route as SellingRouteImport } from './routes/selling'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardGuidesRouteImport } from './routes/dashboard.guides'
+import { Route as DashboardPeopleRouteImport } from './routes/dashboard.people'
+import { Route as DashboardViewingsRouteImport } from './routes/dashboard.viewings'
+import { Route as DemoIndexRouteImport } from './routes/demo.index'
+import { Route as DemoGuidesRouteImport } from './routes/demo.guides'
+import { Route as DemoPeopleRouteImport } from './routes/demo.people'
+import { Route as DemoViewingsRouteImport } from './routes/demo.viewings'
+import { Route as HomesIndexRouteImport } from './routes/homes.index'
+import { Route as HomesSlugRouteImport } from './routes/homes.$slug'
+import { Route as MediaIdRouteImport } from './routes/media.$id'
+import { Route as NeighborhoodsIndexRouteImport } from './routes/neighborhoods.index'
+import { Route as NeighborhoodsSlugRouteImport } from './routes/neighborhoods.$slug'
+import { Route as PreviewTokenRouteImport } from './routes/preview.$token'
+import { Route as ShareImageSlugRouteImport } from './routes/share-image.$slug'
+import { Route as SignInOtpRouteImport } from './routes/sign-in_.otp'
+import { Route as ViewingTokenRouteImport } from './routes/viewing.$token'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as DashboardHomesIdRouteImport } from './routes/dashboard.homes.$id'
+import { Route as DemoHomesIdRouteImport } from './routes/demo.homes.$id'
+import { Route as HomesSlugSheetRouteImport } from './routes/homes.$slug_.sheet'
+import { Route as ViewingTokenCalendarDoticsRouteImport } from './routes/viewing.$token_.calendar[.]ics'
+import { Route as DashboardHomesIdPreviewRouteImport } from './routes/dashboard_.homes.$id.preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
-  getParentRoute: () => rootRouteImport
-} as any);
-const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SellingRoute = SellingRouteImport.update({
+  id: '/selling',
+  path: '/selling',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignInRoute = SignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
-  getParentRoute: () => rootRouteImport
-} as any);
-const SignUpRoute = SignUpRouteImport.update({
-  id: '/sign-up',
-  path: '/sign-up',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardGuidesRoute = DashboardGuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardPeopleRoute = DashboardPeopleRouteImport.update({
+  id: '/people',
+  path: '/people',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardViewingsRoute = DashboardViewingsRouteImport.update({
+  id: '/viewings',
+  path: '/viewings',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DemoIndexRoute = DemoIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoGuidesRoute = DemoGuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoPeopleRoute = DemoPeopleRouteImport.update({
+  id: '/people',
+  path: '/people',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoViewingsRoute = DemoViewingsRouteImport.update({
+  id: '/viewings',
+  path: '/viewings',
+  getParentRoute: () => DemoRoute,
+} as any)
+const HomesIndexRoute = HomesIndexRouteImport.update({
+  id: '/homes/',
+  path: '/homes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomesSlugRoute = HomesSlugRouteImport.update({
+  id: '/homes/$slug',
+  path: '/homes/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaIdRoute = MediaIdRouteImport.update({
+  id: '/media/$id',
+  path: '/media/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeighborhoodsIndexRoute = NeighborhoodsIndexRouteImport.update({
+  id: '/neighborhoods/',
+  path: '/neighborhoods/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeighborhoodsSlugRoute = NeighborhoodsSlugRouteImport.update({
+  id: '/neighborhoods/$slug',
+  path: '/neighborhoods/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreviewTokenRoute = PreviewTokenRouteImport.update({
+  id: '/preview/$token',
+  path: '/preview/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShareImageSlugRoute = ShareImageSlugRouteImport.update({
+  id: '/share-image/$slug',
+  path: '/share-image/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignInOtpRoute = SignInOtpRouteImport.update({
   id: '/sign-in_/otp',
   path: '/sign-in/otp',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ViewingTokenRoute = ViewingTokenRouteImport.update({
+  id: '/viewing/$token',
+  path: '/viewing/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardHomesIdRoute = DashboardHomesIdRouteImport.update({
+  id: '/homes/$id',
+  path: '/homes/$id',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DemoHomesIdRoute = DemoHomesIdRouteImport.update({
+  id: '/homes/$id',
+  path: '/homes/$id',
+  getParentRoute: () => DemoRoute,
+} as any)
+const HomesSlugSheetRoute = HomesSlugSheetRouteImport.update({
+  id: '/homes/$slug_/sheet',
+  path: '/homes/$slug/sheet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ViewingTokenCalendarDoticsRoute =
+  ViewingTokenCalendarDoticsRouteImport.update({
+    id: '/viewing/$token_/calendar.ics',
+    path: '/viewing/$token/calendar.ics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DashboardHomesIdPreviewRoute = DashboardHomesIdPreviewRouteImport.update({
+  id: '/dashboard_/homes/$id/preview',
+  path: '/dashboard/homes/$id/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute;
-  '/dashboard': typeof DashboardRoute;
-  '/forgot-password': typeof ForgotPasswordRoute;
-  '/robots.txt': typeof RobotsDottxtRoute;
-  '/sign-in': typeof SignInRoute;
-  '/sign-up': typeof SignUpRoute;
-  '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/sign-in/otp': typeof SignInOtpRoute;
-  '/api/auth/$': typeof ApiAuthSplatRoute;
+  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/compare': typeof CompareRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/demo': typeof DemoRouteWithChildren
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/saved': typeof SavedRoute
+  '/selling': typeof SellingRoute
+  '/sign-in': typeof SignInRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/dashboard/guides': typeof DashboardGuidesRoute
+  '/dashboard/people': typeof DashboardPeopleRoute
+  '/dashboard/viewings': typeof DashboardViewingsRoute
+  '/demo/guides': typeof DemoGuidesRoute
+  '/demo/people': typeof DemoPeopleRoute
+  '/demo/viewings': typeof DemoViewingsRoute
+  '/homes/$slug': typeof HomesSlugRoute
+  '/media/$id': typeof MediaIdRoute
+  '/neighborhoods/$slug': typeof NeighborhoodsSlugRoute
+  '/preview/$token': typeof PreviewTokenRoute
+  '/share-image/$slug': typeof ShareImageSlugRoute
+  '/sign-in/otp': typeof SignInOtpRoute
+  '/viewing/$token': typeof ViewingTokenRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/demo/': typeof DemoIndexRoute
+  '/homes/': typeof HomesIndexRoute
+  '/neighborhoods/': typeof NeighborhoodsIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/dashboard/homes/$id': typeof DashboardHomesIdRoute
+  '/demo/homes/$id': typeof DemoHomesIdRoute
+  '/homes/$slug/sheet': typeof HomesSlugSheetRoute
+  '/viewing/$token/calendar.ics': typeof ViewingTokenCalendarDoticsRoute
+  '/dashboard/homes/$id/preview': typeof DashboardHomesIdPreviewRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute;
-  '/dashboard': typeof DashboardRoute;
-  '/forgot-password': typeof ForgotPasswordRoute;
-  '/robots.txt': typeof RobotsDottxtRoute;
-  '/sign-in': typeof SignInRoute;
-  '/sign-up': typeof SignUpRoute;
-  '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/sign-in/otp': typeof SignInOtpRoute;
-  '/api/auth/$': typeof ApiAuthSplatRoute;
+  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/compare': typeof CompareRoute
+  '/contact': typeof ContactRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/saved': typeof SavedRoute
+  '/selling': typeof SellingRoute
+  '/sign-in': typeof SignInRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/dashboard/guides': typeof DashboardGuidesRoute
+  '/dashboard/people': typeof DashboardPeopleRoute
+  '/dashboard/viewings': typeof DashboardViewingsRoute
+  '/demo/guides': typeof DemoGuidesRoute
+  '/demo/people': typeof DemoPeopleRoute
+  '/demo/viewings': typeof DemoViewingsRoute
+  '/homes/$slug': typeof HomesSlugRoute
+  '/media/$id': typeof MediaIdRoute
+  '/neighborhoods/$slug': typeof NeighborhoodsSlugRoute
+  '/preview/$token': typeof PreviewTokenRoute
+  '/share-image/$slug': typeof ShareImageSlugRoute
+  '/sign-in/otp': typeof SignInOtpRoute
+  '/viewing/$token': typeof ViewingTokenRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/demo': typeof DemoIndexRoute
+  '/homes': typeof HomesIndexRoute
+  '/neighborhoods': typeof NeighborhoodsIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/dashboard/homes/$id': typeof DashboardHomesIdRoute
+  '/demo/homes/$id': typeof DemoHomesIdRoute
+  '/homes/$slug/sheet': typeof HomesSlugSheetRoute
+  '/viewing/$token/calendar.ics': typeof ViewingTokenCalendarDoticsRoute
+  '/dashboard/homes/$id/preview': typeof DashboardHomesIdPreviewRoute
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport;
-  '/': typeof IndexRoute;
-  '/dashboard': typeof DashboardRoute;
-  '/forgot-password': typeof ForgotPasswordRoute;
-  '/robots.txt': typeof RobotsDottxtRoute;
-  '/sign-in': typeof SignInRoute;
-  '/sign-up': typeof SignUpRoute;
-  '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/sign-in_/otp': typeof SignInOtpRoute;
-  '/api/auth/$': typeof ApiAuthSplatRoute;
+  __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/compare': typeof CompareRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/demo': typeof DemoRouteWithChildren
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/saved': typeof SavedRoute
+  '/selling': typeof SellingRoute
+  '/sign-in': typeof SignInRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/dashboard/guides': typeof DashboardGuidesRoute
+  '/dashboard/people': typeof DashboardPeopleRoute
+  '/dashboard/viewings': typeof DashboardViewingsRoute
+  '/demo/guides': typeof DemoGuidesRoute
+  '/demo/people': typeof DemoPeopleRoute
+  '/demo/viewings': typeof DemoViewingsRoute
+  '/homes/$slug': typeof HomesSlugRoute
+  '/media/$id': typeof MediaIdRoute
+  '/neighborhoods/$slug': typeof NeighborhoodsSlugRoute
+  '/preview/$token': typeof PreviewTokenRoute
+  '/share-image/$slug': typeof ShareImageSlugRoute
+  '/sign-in_/otp': typeof SignInOtpRoute
+  '/viewing/$token': typeof ViewingTokenRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/demo/': typeof DemoIndexRoute
+  '/homes/': typeof HomesIndexRoute
+  '/neighborhoods/': typeof NeighborhoodsIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/dashboard/homes/$id': typeof DashboardHomesIdRoute
+  '/demo/homes/$id': typeof DemoHomesIdRoute
+  '/homes/$slug_/sheet': typeof HomesSlugSheetRoute
+  '/viewing/$token_/calendar.ics': typeof ViewingTokenCalendarDoticsRoute
+  '/dashboard_/homes/$id/preview': typeof DashboardHomesIdPreviewRoute
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath;
+  fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/compare'
+    | '/contact'
     | '/dashboard'
-    | '/forgot-password'
+    | '/demo'
     | '/robots.txt'
+    | '/saved'
+    | '/selling'
     | '/sign-in'
-    | '/sign-up'
     | '/sitemap.xml'
+    | '/dashboard/guides'
+    | '/dashboard/people'
+    | '/dashboard/viewings'
+    | '/demo/guides'
+    | '/demo/people'
+    | '/demo/viewings'
+    | '/homes/$slug'
+    | '/media/$id'
+    | '/neighborhoods/$slug'
+    | '/preview/$token'
+    | '/share-image/$slug'
     | '/sign-in/otp'
-    | '/api/auth/$';
-  fileRoutesByTo: FileRoutesByTo;
+    | '/viewing/$token'
+    | '/dashboard/'
+    | '/demo/'
+    | '/homes/'
+    | '/neighborhoods/'
+    | '/api/auth/$'
+    | '/dashboard/homes/$id'
+    | '/demo/homes/$id'
+    | '/homes/$slug/sheet'
+    | '/viewing/$token/calendar.ics'
+    | '/dashboard/homes/$id/preview'
+  fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/dashboard'
-    | '/forgot-password'
+    | '/about'
+    | '/compare'
+    | '/contact'
     | '/robots.txt'
+    | '/saved'
+    | '/selling'
     | '/sign-in'
-    | '/sign-up'
     | '/sitemap.xml'
+    | '/dashboard/guides'
+    | '/dashboard/people'
+    | '/dashboard/viewings'
+    | '/demo/guides'
+    | '/demo/people'
+    | '/demo/viewings'
+    | '/homes/$slug'
+    | '/media/$id'
+    | '/neighborhoods/$slug'
+    | '/preview/$token'
+    | '/share-image/$slug'
     | '/sign-in/otp'
-    | '/api/auth/$';
+    | '/viewing/$token'
+    | '/dashboard'
+    | '/demo'
+    | '/homes'
+    | '/neighborhoods'
+    | '/api/auth/$'
+    | '/dashboard/homes/$id'
+    | '/demo/homes/$id'
+    | '/homes/$slug/sheet'
+    | '/viewing/$token/calendar.ics'
+    | '/dashboard/homes/$id/preview'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/compare'
+    | '/contact'
     | '/dashboard'
-    | '/forgot-password'
+    | '/demo'
     | '/robots.txt'
+    | '/saved'
+    | '/selling'
     | '/sign-in'
-    | '/sign-up'
     | '/sitemap.xml'
+    | '/dashboard/guides'
+    | '/dashboard/people'
+    | '/dashboard/viewings'
+    | '/demo/guides'
+    | '/demo/people'
+    | '/demo/viewings'
+    | '/homes/$slug'
+    | '/media/$id'
+    | '/neighborhoods/$slug'
+    | '/preview/$token'
+    | '/share-image/$slug'
     | '/sign-in_/otp'
-    | '/api/auth/$';
-  fileRoutesById: FileRoutesById;
+    | '/viewing/$token'
+    | '/dashboard/'
+    | '/demo/'
+    | '/homes/'
+    | '/neighborhoods/'
+    | '/api/auth/$'
+    | '/dashboard/homes/$id'
+    | '/demo/homes/$id'
+    | '/homes/$slug_/sheet'
+    | '/viewing/$token_/calendar.ics'
+    | '/dashboard_/homes/$id/preview'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute;
-  DashboardRoute: typeof DashboardRoute;
-  ForgotPasswordRoute: typeof ForgotPasswordRoute;
-  RobotsDottxtRoute: typeof RobotsDottxtRoute;
-  SignInRoute: typeof SignInRoute;
-  SignUpRoute: typeof SignUpRoute;
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute;
-  SignInOtpRoute: typeof SignInOtpRoute;
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute;
+  IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  CompareRoute: typeof CompareRoute
+  ContactRoute: typeof ContactRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
+  DemoRoute: typeof DemoRouteWithChildren
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SavedRoute: typeof SavedRoute
+  SellingRoute: typeof SellingRoute
+  SignInRoute: typeof SignInRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  HomesSlugRoute: typeof HomesSlugRoute
+  MediaIdRoute: typeof MediaIdRoute
+  NeighborhoodsSlugRoute: typeof NeighborhoodsSlugRoute
+  PreviewTokenRoute: typeof PreviewTokenRoute
+  ShareImageSlugRoute: typeof ShareImageSlugRoute
+  SignInOtpRoute: typeof SignInOtpRoute
+  ViewingTokenRoute: typeof ViewingTokenRoute
+  HomesIndexRoute: typeof HomesIndexRoute
+  NeighborhoodsIndexRoute: typeof NeighborhoodsIndexRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  HomesSlugSheetRoute: typeof HomesSlugSheetRoute
+  ViewingTokenCalendarDoticsRoute: typeof ViewingTokenCalendarDoticsRoute
+  DashboardHomesIdPreviewRoute: typeof DashboardHomesIdPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/': {
-      id: '/';
-      path: '/';
-      fullPath: '/';
-      preLoaderRoute: typeof IndexRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
-      id: '/dashboard';
-      path: '/dashboard';
-      fullPath: '/dashboard';
-      preLoaderRoute: typeof DashboardRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    '/forgot-password': {
-      id: '/forgot-password';
-      path: '/forgot-password';
-      fullPath: '/forgot-password';
-      preLoaderRoute: typeof ForgotPasswordRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/robots.txt': {
-      id: '/robots.txt';
-      path: '/robots.txt';
-      fullPath: '/robots.txt';
-      preLoaderRoute: typeof RobotsDottxtRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/selling': {
+      id: '/selling'
+      path: '/selling'
+      fullPath: '/selling'
+      preLoaderRoute: typeof SellingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sign-in': {
-      id: '/sign-in';
-      path: '/sign-in';
-      fullPath: '/sign-in';
-      preLoaderRoute: typeof SignInRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    '/sign-up': {
-      id: '/sign-up';
-      path: '/sign-up';
-      fullPath: '/sign-up';
-      preLoaderRoute: typeof SignUpRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
-      id: '/sitemap.xml';
-      path: '/sitemap.xml';
-      fullPath: '/sitemap.xml';
-      preLoaderRoute: typeof SitemapDotxmlRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/guides': {
+      id: '/dashboard/guides'
+      path: '/guides'
+      fullPath: '/dashboard/guides'
+      preLoaderRoute: typeof DashboardGuidesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/people': {
+      id: '/dashboard/people'
+      path: '/people'
+      fullPath: '/dashboard/people'
+      preLoaderRoute: typeof DashboardPeopleRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/viewings': {
+      id: '/dashboard/viewings'
+      path: '/viewings'
+      fullPath: '/dashboard/viewings'
+      preLoaderRoute: typeof DashboardViewingsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/demo/': {
+      id: '/demo/'
+      path: '/'
+      fullPath: '/demo/'
+      preLoaderRoute: typeof DemoIndexRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/guides': {
+      id: '/demo/guides'
+      path: '/guides'
+      fullPath: '/demo/guides'
+      preLoaderRoute: typeof DemoGuidesRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/people': {
+      id: '/demo/people'
+      path: '/people'
+      fullPath: '/demo/people'
+      preLoaderRoute: typeof DemoPeopleRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/viewings': {
+      id: '/demo/viewings'
+      path: '/viewings'
+      fullPath: '/demo/viewings'
+      preLoaderRoute: typeof DemoViewingsRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/homes/': {
+      id: '/homes/'
+      path: '/homes'
+      fullPath: '/homes/'
+      preLoaderRoute: typeof HomesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/homes/$slug': {
+      id: '/homes/$slug'
+      path: '/homes/$slug'
+      fullPath: '/homes/$slug'
+      preLoaderRoute: typeof HomesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media/$id': {
+      id: '/media/$id'
+      path: '/media/$id'
+      fullPath: '/media/$id'
+      preLoaderRoute: typeof MediaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neighborhoods/': {
+      id: '/neighborhoods/'
+      path: '/neighborhoods'
+      fullPath: '/neighborhoods/'
+      preLoaderRoute: typeof NeighborhoodsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neighborhoods/$slug': {
+      id: '/neighborhoods/$slug'
+      path: '/neighborhoods/$slug'
+      fullPath: '/neighborhoods/$slug'
+      preLoaderRoute: typeof NeighborhoodsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preview/$token': {
+      id: '/preview/$token'
+      path: '/preview/$token'
+      fullPath: '/preview/$token'
+      preLoaderRoute: typeof PreviewTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/share-image/$slug': {
+      id: '/share-image/$slug'
+      path: '/share-image/$slug'
+      fullPath: '/share-image/$slug'
+      preLoaderRoute: typeof ShareImageSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sign-in_/otp': {
-      id: '/sign-in_/otp';
-      path: '/sign-in/otp';
-      fullPath: '/sign-in/otp';
-      preLoaderRoute: typeof SignInOtpRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/sign-in_/otp'
+      path: '/sign-in/otp'
+      fullPath: '/sign-in/otp'
+      preLoaderRoute: typeof SignInOtpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/viewing/$token': {
+      id: '/viewing/$token'
+      path: '/viewing/$token'
+      fullPath: '/viewing/$token'
+      preLoaderRoute: typeof ViewingTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
-      id: '/api/auth/$';
-      path: '/api/auth/$';
-      fullPath: '/api/auth/$';
-      preLoaderRoute: typeof ApiAuthSplatRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/homes/$id': {
+      id: '/dashboard/homes/$id'
+      path: '/homes/$id'
+      fullPath: '/dashboard/homes/$id'
+      preLoaderRoute: typeof DashboardHomesIdRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/demo/homes/$id': {
+      id: '/demo/homes/$id'
+      path: '/homes/$id'
+      fullPath: '/demo/homes/$id'
+      preLoaderRoute: typeof DemoHomesIdRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/homes/$slug_/sheet': {
+      id: '/homes/$slug_/sheet'
+      path: '/homes/$slug/sheet'
+      fullPath: '/homes/$slug/sheet'
+      preLoaderRoute: typeof HomesSlugSheetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/viewing/$token_/calendar.ics': {
+      id: '/viewing/$token_/calendar.ics'
+      path: '/viewing/$token/calendar.ics'
+      fullPath: '/viewing/$token/calendar.ics'
+      preLoaderRoute: typeof ViewingTokenCalendarDoticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard_/homes/$id/preview': {
+      id: '/dashboard_/homes/$id/preview'
+      path: '/dashboard/homes/$id/preview'
+      fullPath: '/dashboard/homes/$id/preview'
+      preLoaderRoute: typeof DashboardHomesIdPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface DashboardRouteChildren {
+  DashboardGuidesRoute: typeof DashboardGuidesRoute
+  DashboardPeopleRoute: typeof DashboardPeopleRoute
+  DashboardViewingsRoute: typeof DashboardViewingsRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+  DashboardHomesIdRoute: typeof DashboardHomesIdRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardGuidesRoute: DashboardGuidesRoute,
+  DashboardPeopleRoute: DashboardPeopleRoute,
+  DashboardViewingsRoute: DashboardViewingsRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+  DashboardHomesIdRoute: DashboardHomesIdRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
+interface DemoRouteChildren {
+  DemoGuidesRoute: typeof DemoGuidesRoute
+  DemoPeopleRoute: typeof DemoPeopleRoute
+  DemoViewingsRoute: typeof DemoViewingsRoute
+  DemoIndexRoute: typeof DemoIndexRoute
+  DemoHomesIdRoute: typeof DemoHomesIdRoute
+}
+
+const DemoRouteChildren: DemoRouteChildren = {
+  DemoGuidesRoute: DemoGuidesRoute,
+  DemoPeopleRoute: DemoPeopleRoute,
+  DemoViewingsRoute: DemoViewingsRoute,
+  DemoIndexRoute: DemoIndexRoute,
+  DemoHomesIdRoute: DemoHomesIdRoute,
+}
+
+const DemoRouteWithChildren = DemoRoute._addFileChildren(DemoRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DashboardRoute: DashboardRoute,
-  ForgotPasswordRoute: ForgotPasswordRoute,
+  AboutRoute: AboutRoute,
+  CompareRoute: CompareRoute,
+  ContactRoute: ContactRoute,
+  DashboardRoute: DashboardRouteWithChildren,
+  DemoRoute: DemoRouteWithChildren,
   RobotsDottxtRoute: RobotsDottxtRoute,
+  SavedRoute: SavedRoute,
+  SellingRoute: SellingRoute,
   SignInRoute: SignInRoute,
-  SignUpRoute: SignUpRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  HomesSlugRoute: HomesSlugRoute,
+  MediaIdRoute: MediaIdRoute,
+  NeighborhoodsSlugRoute: NeighborhoodsSlugRoute,
+  PreviewTokenRoute: PreviewTokenRoute,
+  ShareImageSlugRoute: ShareImageSlugRoute,
   SignInOtpRoute: SignInOtpRoute,
-  ApiAuthSplatRoute: ApiAuthSplatRoute
-};
+  ViewingTokenRoute: ViewingTokenRoute,
+  HomesIndexRoute: HomesIndexRoute,
+  NeighborhoodsIndexRoute: NeighborhoodsIndexRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  HomesSlugSheetRoute: HomesSlugSheetRoute,
+  ViewingTokenCalendarDoticsRoute: ViewingTokenCalendarDoticsRoute,
+  DashboardHomesIdPreviewRoute: DashboardHomesIdPreviewRoute,
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>();
+  ._addFileTypes<FileRouteTypes>()
 
-import type { getRouter } from './router.tsx';
-import type { createStart } from '@tanstack/react-start';
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
 declare module '@tanstack/react-start' {
   interface Register {
-    ssr: true;
-    router: Awaited<ReturnType<typeof getRouter>>;
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
   }
 }

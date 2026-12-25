@@ -1,19 +1,42 @@
-import * as React from "react"
+import type * as React from 'react';
+import { cn } from '~/lib/utils';
 
-import { cn } from "~/lib/utils"
+const field =
+  'w-full border border-input bg-paper px-3 text-base text-ink transition-colors placeholder:text-soft hover:border-ink focus-visible:border-ink focus-visible:outline-offset-0 disabled:opacity-60 aria-invalid:border-brick md:text-sm';
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+function Input({ className, ...props }: React.ComponentProps<'input'>) {
   return (
     <input
-      type={type}
-      data-slot="input"
+      data-slot='input'
+      className={cn(field, 'h-11 read-only:bg-transparent', className)}
+      {...props}
+    />
+  );
+}
+
+function Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {
+  return (
+    <textarea
+      data-slot='textarea'
+      className={cn(field, 'min-h-24 resize-y py-2.5 leading-normal read-only:bg-transparent', className)}
+      {...props}
+    />
+  );
+}
+
+/** The browser's own menu: it works the same on a phone and by keyboard. */
+function Select({ className, ...props }: React.ComponentProps<'select'>) {
+  return (
+    <select
+      data-slot='select'
       className={cn(
-        "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        field,
+        'ks-select h-11 appearance-none pr-8',
         className
       )}
       {...props}
     />
-  )
+  );
 }
 
-export { Input }
+export { Input, Select, Textarea };

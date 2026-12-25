@@ -1,13 +1,24 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { sitemapPaths, siteUrl } from '~/lib/site';
+import { listNeighborhoods, sitemapHomes } from '~/server/homes';
 
-// Lists `sitemapPaths`. Pages built from data, like one per product, can be
-// added here by querying the database for their paths.
+// Lists `sitemapPaths`, the neighborhood guides, and every open home. Drafts,
+// sold and let homes are left out.
 export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
-      GET: () => {
-        const urls = sitemapPaths
+      GET: async () => {
+        const [homes, places] = await Promise.all([
+          sitemapHomes(),
+          listNeighborhoods()
+        ]);
+        const urls = [
+          ...sitemapPaths,
+          ...places
+            .filter((place) => place.hasGuide)
+            .map((place) => `/neighborhoods/${place.slug}`),
+          ...homes.map((home) => `/homes/${home.slug}`)
+        ]
           .map((path) => `  <url><loc>${escapeXml(siteUrl(path))}</loc></url>`)
           .join('\n');
         return new Response(

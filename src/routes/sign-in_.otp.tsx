@@ -1,26 +1,21 @@
-import { useState } from 'react';
+import { useMutation } from '@tanstack/react-query';
 import {
   createFileRoute,
   Link,
   redirect,
   useNavigate
 } from '@tanstack/react-router';
-import { useMutation } from '@tanstack/react-query';
-import { track } from '~/lib/analytics';
-import { authClient } from '~/lib/auth-client';
+import { useState } from 'react';
+import { config } from '~/config';
+import { FormError } from '~/components/site/form';
+import { Page } from '~/components/site/page';
 import { Button } from '~/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle
-} from '~/components/ui/card';
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot
 } from '~/components/ui/input-otp';
+import { authClient } from '~/lib/auth-client';
 import { seo } from '~/utils/seo';
 
 export const Route = createFileRoute('/sign-in_/otp')({
@@ -30,107 +25,97 @@ export const Route = createFileRoute('/sign-in_/otp')({
   beforeLoad: ({ search }) => {
     if (!search.email) throw redirect({ to: '/sign-in' });
   },
-  head: () => seo({ title: 'Check your email', noindex: true }),
-  component: EmailOtpPage
+  head: () =>
+    seo({ title: `Enter your code | ${config.brand.name}`, noindex: true }),
+  component: CodePage
 });
 
-function EmailOtpPage() {
+function CodePage() {
   const navigate = useNavigate();
   const { email } = Route.useSearch();
   const [otp, setOtp] = useState('');
-
-  const verifyOtp = useMutation({
-    mutationFn: async () => {
-      const { error } = await authClient.signIn.emailOtp({ email, otp });
-      if (error) throw new Error(error.message ?? 'Invalid code');
+  const verify = useMutation({
+    mutationFn: async (code: string) => {
+      const { error } = await authClient.signIn.emailOtp({ email, otp: code });
+      if (error)
+        throw new Error('That code didn’t work. Check it, or send a new one.');
     },
-    onSuccess: () => {
-      track('login_completed', { method: 'email_code' });
-      return navigate({ to: '/dashboard' });
-    }
+    onSuccess: () => navigate({ to: '/dashboard' })
   });
-
-  const resendOtp = useMutation({
+  const resend = useMutation({
     mutationFn: async () => {
       const { error } = await authClient.emailOtp.sendVerificationOtp({
         email,
         type: 'sign-in'
       });
-      if (error) throw new Error(error.message ?? 'Failed to resend code');
+      if (error) throw new Error(error.message ?? 'The code was not sent.');
     }
   });
-
   return (
-    <div className='flex min-h-svh items-center justify-center p-4'>
-      <Card className='w-full max-w-sm'>
-        <CardHeader>
-          <CardTitle>Check your email</CardTitle>
-          <CardDescription>
-            Enter the six-digit code we sent to {email}.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className='flex flex-col gap-6'>
+    <Page footer={false}>
+      <div className='sheet py-14 md:py-24'>
+        <div className='max-w-md'>
+          <h1 className='title-1'>Enter your code</h1>
+          <p className='mt-4 text-soft'>
+            If <span className='text-ink'>{email}</span> belongs to the agent, a
+            six-digit code is on its way. It works for five minutes.
+          </p>
           <form
-            className='flex flex-col gap-4'
+            className='mt-8 grid gap-5'
             onSubmit={(event) => {
               event.preventDefault();
-              verifyOtp.mutate();
+              verify.mutate(otp);
             }}
           >
             <InputOTP
+              // The only thing to do here, and the page says so first.
+              // oxlint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
+              aria-label='Six-digit code'
               autoComplete='one-time-code'
-              containerClassName='w-full'
               maxLength={6}
               value={otp}
               onChange={(value) => {
                 setOtp(value);
-                verifyOtp.reset();
+                verify.reset();
               }}
+              onComplete={(value: string) => verify.mutate(value)}
             >
-              <InputOTPGroup className='w-full'>
+              <InputOTPGroup>
                 {Array.from({ length: 6 }, (_, index) => (
-                  <InputOTPSlot key={index} index={index} className='flex-1' />
+                  <InputOTPSlot key={index} index={index} />
                 ))}
               </InputOTPGroup>
             </InputOTP>
-            {verifyOtp.error ? (
-              <p className='text-sm text-destructive'>
-                {verifyOtp.error.message}
-              </p>
-            ) : null}
-            <Button
-              type='submit'
-              disabled={otp.length < 6 || verifyOtp.isPending}
-            >
-              {verifyOtp.isPending ? 'Verifying…' : 'Verify and sign in'}
-            </Button>
-          </form>
-          <div className='flex flex-col items-center gap-2 text-sm'>
-            <Button
-              type='button'
-              variant='link'
-              className='h-auto p-0'
-              disabled={resendOtp.isPending}
-              onClick={() => resendOtp.mutate()}
-            >
-              {resendOtp.isPending
-                ? 'Sending…'
-                : resendOtp.isSuccess
-                  ? 'Code sent'
-                  : 'Resend code'}
-            </Button>
-            {resendOtp.error ? (
-              <p className='text-center text-sm text-destructive'>
-                {resendOtp.error.message}
-              </p>
-            ) : null}
-            <Link to='/sign-in' className='text-muted-foreground underline'>
+            <FormError>
+              {verify.error?.message ?? resend.error?.message}
+            </FormError>
+            <div className='flex items-center gap-5'>
+              <Button
+                type='submit'
+                disabled={otp.length < 6 || verify.isPending}
+              >
+                {verify.isPending ? 'Checking…' : 'Sign in'}
+              </Button>
+              <button
+                type='button'
+                className='link text-sm'
+                disabled={resend.isPending}
+                onClick={() => resend.mutate()}
+              >
+                {resend.isPending
+                  ? 'Sending…'
+                  : resend.isSuccess
+                    ? 'New code sent'
+                    : 'Send a new code'}
+              </button>
+            </div>
+            <Link to='/sign-in' className='link text-sm text-soft'>
               Use a different email
             </Link>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+          </form>
+        </div>
+      </div>
+    </Page>
   );
 }
